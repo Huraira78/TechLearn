@@ -1,0 +1,29 @@
+.success {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  max-width: 36rem;
+  padding-block: var(--space-9);
+  text-align: center;
+
+  p {
+    color: var(--color-text-muted);
+  }
+}
+
+.icon {
+  display: grid;
+  width: 5rem;
+  height: 5rem;
+  color: var(--color-accent-ink);
+  place-items: center;
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+  animation: bounce var(--dur-slow) var(--ease-out);
+}
+
+@keyframes bounce {
+  from {
+    transform: scale(0.3) rotate(-20deg);
+  }
+}

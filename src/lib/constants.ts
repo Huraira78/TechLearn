@@ -39,3 +39,6 @@ export const CURRENCY = "usd" as const;
 export const LOCALE = "en-US" as const;
 
 export const WAITLIST_RATE_LIMIT = { max: 5, windowMs: 60_000 } as const;
+
+export const CHECKOUT_RATE_LIMIT = { max: 10, windowMs: 60_000 } as const;
+export const DEMO_PARAM = "demo" as const;

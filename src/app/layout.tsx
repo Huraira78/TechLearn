@@ -3,6 +3,7 @@ import { Inter, Space_Grotesk } from "next/font/google";
 import { CartButton } from "@/components/feature/cart/CartButton";
 import { CartProvider } from "@/components/feature/cart/CartContext";
 import { CartDrawer } from "@/components/feature/cart/CartDrawer";
+import { CheckoutButton } from "@/components/feature/checkout/CheckoutButton";
 import { Footer } from "@/components/feature/layout/Footer";
 import { Header } from "@/components/feature/layout/Header";
 import { THEME_INIT_SCRIPT } from "@/components/ui/ThemeToggle/themeScript";
@@ -40,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header actions={<CartButton />} />
           <main id="main">{children}</main>
           <Footer />
-          <CartDrawer />
+          <CartDrawer checkout={<CheckoutButton />} />
         </CartProvider>
       </body>
     </html>
