@@ -1,3 +1,4 @@
+import { cache } from "react";
 import type { Product } from "@/types";
 
 const PRODUCTS: readonly Product[] = [
@@ -15,7 +16,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 98,
     trending: true,
     image: "/products/buds.svg",
-    emoji: "🎧",
   },
   {
     slug: "power-bank-20k",
@@ -31,7 +31,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 87,
     trending: true,
     image: "/products/powerbank.svg",
-    emoji: "🔋",
   },
   {
     slug: "laptop-stand",
@@ -47,7 +46,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 64,
     trending: false,
     image: "/products/stand.svg",
-    emoji: "💻",
   },
   {
     slug: "smart-notebook",
@@ -63,7 +61,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 91,
     trending: true,
     image: "/products/notebook.svg",
-    emoji: "📓",
   },
   {
     slug: "highlighter-pack",
@@ -79,7 +76,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 58,
     trending: false,
     image: "/products/highlighters.svg",
-    emoji: "🖍️",
   },
   {
     slug: "focus-timer",
@@ -95,7 +91,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 72,
     trending: false,
     image: "/products/timer.svg",
-    emoji: "⏱️",
   },
   {
     slug: "led-strip",
@@ -111,7 +106,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 95,
     trending: true,
     image: "/products/led.svg",
-    emoji: "🌈",
   },
   {
     slug: "mini-fridge-organiser",
@@ -127,7 +121,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 49,
     trending: false,
     image: "/products/fridge.svg",
-    emoji: "🧊",
   },
   {
     slug: "ramen-box",
@@ -143,7 +136,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 89,
     trending: true,
     image: "/products/ramen.svg",
-    emoji: "🍜",
   },
   {
     slug: "cold-brew-kit",
@@ -159,7 +151,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 66,
     trending: false,
     image: "/products/coldbrew.svg",
-    emoji: "☕",
   },
   {
     slug: "drop-hoodie",
@@ -175,7 +166,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 99,
     trending: true,
     image: "/products/hoodie.svg",
-    emoji: "🧥",
   },
   {
     slug: "sticker-pack",
@@ -191,7 +181,6 @@ const PRODUCTS: readonly Product[] = [
     popularity: 77,
     trending: false,
     image: "/products/stickers.svg",
-    emoji: "✨",
   },
 ];
 
@@ -200,12 +189,10 @@ export async function getProducts(): Promise<readonly Product[]> {
   return PRODUCTS;
 }
 
-/** A single product by slug, or undefined when it does not exist. */
-export async function getProduct(slug: string): Promise<Product | undefined> {
-  return PRODUCTS.find((p) => p.slug === slug);
-}
-
 /** Synchronous lookup for server-side price validation and the client cart. */
 export function findProduct(slug: string): Product | undefined {
   return PRODUCTS.find((p) => p.slug === slug);
 }
+
+/** A single product by slug, or undefined. Cached per request so metadata and page share one lookup. */
+export const getProduct = cache(async (slug: string) => findProduct(slug));

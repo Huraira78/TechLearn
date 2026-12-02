@@ -18,7 +18,6 @@ export interface Product {
   popularity: number;
   trending: boolean;
   image: string;
-  emoji: string;
 }
 
 export interface Testimonial {

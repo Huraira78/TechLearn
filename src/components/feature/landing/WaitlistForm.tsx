@@ -3,9 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { Input } from "@/components/ui/Input/Input";
-import { ROUTES } from "@/lib/constants";
-import { readJson } from "@/lib/http";
-import { waitlistSchema } from "@/lib/schemas";
+import { EMAIL_ERROR, ROUTES } from "@/lib/constants";
+import { postJson } from "@/lib/http";
 import styles from "./WaitlistForm.module.scss";
 
 type Status =
@@ -14,34 +13,30 @@ type Status =
   | { kind: "error"; message: string }
   | { kind: "done"; message: string };
 
+// Quick client-side hint only; the route handler's zod schema is the real validator.
+const LOOKS_LIKE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 export function WaitlistForm() {
   const [status, setStatus] = useState<Status>({ kind: "idle" });
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const parsed = waitlistSchema.safeParse({
-      email: new FormData(event.currentTarget).get("email"),
-    });
-    if (!parsed.success) {
-      setStatus({ kind: "error", message: parsed.error.issues[0]?.message ?? "Invalid email" });
+    const email = String(new FormData(event.currentTarget).get("email") ?? "").trim();
+    if (!LOOKS_LIKE_EMAIL.test(email)) {
+      setStatus({ kind: "error", message: EMAIL_ERROR });
       return;
     }
     setStatus({ kind: "loading" });
-    try {
-      const res = await fetch(ROUTES.api.waitlist, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(parsed.data),
-      });
-      const data = await readJson<{ message: string; error: string }>(res);
-      setStatus(
-        res.ok
-          ? { kind: "done", message: data.message ?? "You're on the list!" }
-          : { kind: "error", message: data.error ?? "Something went wrong" },
-      );
-    } catch {
-      setStatus({ kind: "error", message: "Network error. Try again." });
-    }
+    const result = await postJson<{ message: string }>(
+      ROUTES.api.waitlist,
+      { email },
+      "Something went wrong",
+    );
+    setStatus(
+      result.ok
+        ? { kind: "done", message: result.data.message ?? "You're on the list!" }
+        : { kind: "error", message: result.error },
+    );
   }
 
   if (status.kind === "done") {

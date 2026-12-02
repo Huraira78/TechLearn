@@ -1,30 +1,24 @@
 import { NextResponse } from "next/server";
+import { parseBody, rateLimitGuard } from "@/lib/api";
 import { CHECKOUT_RATE_LIMIT, CURRENCY, DEMO_PARAM, ROUTES } from "@/lib/constants";
 import { priceCart } from "@/lib/checkout";
-import { clientIp, createRateLimiter } from "@/lib/rateLimit";
-import { checkoutSchema } from "@/lib/schemas";
 import { siteUrl } from "@/lib/env";
+import { checkoutSchema } from "@/lib/schemas";
 import { getStripe } from "@/lib/stripe";
 
-const limit = createRateLimiter(CHECKOUT_RATE_LIMIT);
+const guard = rateLimitGuard(
+  CHECKOUT_RATE_LIMIT,
+  "Too many checkout attempts. Slow down a little.",
+);
 
 export async function POST(request: Request) {
-  if (!limit(clientIp(request.headers)).ok) {
-    return NextResponse.json(
-      { error: "Too many checkout attempts. Slow down a little." },
-      { status: 429 },
-    );
-  }
+  const limited = guard(request);
+  if (limited) return limited;
 
-  const parsed = checkoutSchema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: parsed.error.issues[0]?.message ?? "Invalid cart" },
-      { status: 400 },
-    );
-  }
+  const body = await parseBody(request, checkoutSchema);
+  if ("response" in body) return body.response;
 
-  const priced = priceCart(parsed.data.items);
+  const priced = priceCart(body.data.items);
   if (!priced.ok) return NextResponse.json({ error: priced.error }, { status: 409 });
 
   const stripe = getStripe();

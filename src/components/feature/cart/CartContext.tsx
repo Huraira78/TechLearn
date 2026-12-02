@@ -1,8 +1,7 @@
 "use client";
 
-import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
 import { cartReducer, type CartAction, type CartState } from "@/lib/cart";
-import { findProduct } from "@/data/products";
 import { STORAGE_KEYS } from "@/lib/constants";
 
 interface CartContextValue {
@@ -12,7 +11,21 @@ interface CartContextValue {
   setOpen: (open: boolean) => void;
 }
 
+interface Store {
+  hydrated: boolean;
+  lines: CartState;
+}
+
 const CartContext = createContext<CartContextValue | null>(null);
+
+/**
+ * Wraps the pure cart reducer with hydration state. Only the first hydrate applies, and any
+ * explicit action before it (e.g. "clear" on the success page) wins over the stored cart.
+ */
+function storeReducer(store: Store, action: CartAction): Store {
+  if (action.type === "hydrate" && store.hydrated) return store;
+  return { hydrated: true, lines: cartReducer(store.lines, action) };
+}
 
 function readStoredCart(): unknown {
   try {
@@ -24,32 +37,26 @@ function readStoredCart(): unknown {
 }
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  const [lines, dispatch] = useReducer(cartReducer, []);
+  const [store, dispatch] = useReducer(storeReducer, { hydrated: false, lines: [] });
   const [isOpen, setOpen] = useState(false);
-  const hydrated = useRef(false);
 
   useEffect(() => {
-    dispatch({
-      type: "hydrate",
-      lines: readStoredCart(),
-      stockOf: (slug) => findProduct(slug)?.stock,
-    });
+    dispatch({ type: "hydrate", lines: readStoredCart() });
   }, []);
 
   useEffect(() => {
-    // Skip the initial empty state so it never overwrites the stored cart before hydration.
-    if (!hydrated.current) {
-      hydrated.current = true;
-      return;
-    }
+    if (!store.hydrated) return;
     try {
-      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(lines));
+      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(store.lines));
     } catch {
       // Storage unavailable; the cart still works for this session.
     }
-  }, [lines]);
+  }, [store]);
 
-  const value = useMemo(() => ({ lines, dispatch, isOpen, setOpen }), [lines, isOpen]);
+  const value = useMemo(
+    () => ({ lines: store.lines, dispatch, isOpen, setOpen }),
+    [store.lines, isOpen],
+  );
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
 

@@ -6,13 +6,11 @@ import { Minus, Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/Button/Button";
 import { Drawer } from "@/components/ui/Drawer/Drawer";
 import { findProduct } from "@/data/products";
-import { cartSubtotal } from "@/lib/cart";
-import { MAX_QTY_PER_ITEM, ROUTES } from "@/lib/constants";
+import { maxQty } from "@/lib/cart";
+import { ROUTES } from "@/lib/constants";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "./CartContext";
 import styles from "./CartDrawer.module.scss";
-
-const studentPrice = (slug: string) => findProduct(slug)?.studentPriceCents;
 
 export function CartDrawer({ checkout }: { checkout?: React.ReactNode }) {
   const { lines, dispatch, isOpen, setOpen } = useCart();
@@ -20,7 +18,7 @@ export function CartDrawer({ checkout }: { checkout?: React.ReactNode }) {
     const product = findProduct(line.slug);
     return product ? [{ line, product }] : [];
   });
-  const subtotal = cartSubtotal(lines, studentPrice);
+  const subtotal = items.reduce((sum, i) => sum + i.product.studentPriceCents * i.line.qty, 0);
   const close = () => setOpen(false);
 
   return (
@@ -50,9 +48,8 @@ export function CartDrawer({ checkout }: { checkout?: React.ReactNode }) {
       ) : (
         <ul role="list" className={styles.list}>
           {items.map(({ line, product }) => {
-            const max = Math.min(product.stock, MAX_QTY_PER_ITEM);
-            const setQty = (qty: number) =>
-              dispatch({ type: "setQty", slug: product.slug, qty, max: product.stock });
+            const max = maxQty(product.stock);
+            const setQty = (qty: number) => dispatch({ type: "setQty", slug: product.slug, qty });
             return (
               <li key={product.slug} className={styles.line} data-testid="cart-line">
                 <Image src={product.image} alt="" width={72} height={72} className={styles.thumb} />

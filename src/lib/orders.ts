@@ -1,7 +1,7 @@
 import "server-only";
 import { getStripe } from "./stripe";
 
-export type OrderStatus = "paid" | "demo" | "unconfirmed";
+type OrderStatus = "paid" | "demo" | "unconfirmed";
 
 /**
  * Decide what the success page may claim. Only a Stripe session with payment_status "paid" counts,

@@ -22,7 +22,7 @@ export function AddToCart({ slug, name, stock, size = "md", block = false }: Add
       disabled={soldOut}
       aria-label={soldOut ? `${name} is sold out` : `Add ${name} to cart`}
       onClick={() => {
-        dispatch({ type: "add", slug, max: stock });
+        dispatch({ type: "add", slug });
         setOpen(true);
       }}
     >

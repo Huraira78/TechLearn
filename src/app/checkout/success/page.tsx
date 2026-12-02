@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge/Badge";
 import { Button } from "@/components/ui/Button/Button";
 import { DEMO_PARAM, ROUTES } from "@/lib/constants";
 import { getOrderStatus } from "@/lib/orders";
-import styles from "./success.module.scss";
+import styles from "../../_styles/status.module.scss";
 
 export const metadata: Metadata = { title: "Order status", robots: { index: false } };
 
@@ -18,7 +18,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Sear
 
   if (status === "unconfirmed") {
     return (
-      <div className={`container ${styles.success}`}>
+      <div className={`container ${styles.status} ${styles.centered}`}>
         <span className={`${styles.icon} ${styles.warn}`} aria-hidden>
           <CircleAlert size={40} />
         </span>
@@ -30,7 +30,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Sear
   }
 
   return (
-    <div className={`container ${styles.success}`}>
+    <div className={`container ${styles.status} ${styles.centered}`}>
       <ClearCartOnMount />
       <span className={styles.icon} aria-hidden>
         <PartyPopper size={40} />

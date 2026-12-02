@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { MAX_QTY_PER_ITEM } from "./constants";
+import { EMAIL_ERROR, MAX_QTY_PER_ITEM } from "./constants";
 
 export const waitlistSchema = z.object({
   email: z
@@ -7,9 +7,8 @@ export const waitlistSchema = z.object({
     .trim()
     .toLowerCase()
     .max(254, "That email is too long")
-    .pipe(z.email("Enter a valid email address")),
+    .pipe(z.email(EMAIL_ERROR)),
 });
-export type WaitlistInput = z.infer<typeof waitlistSchema>;
 
 export const checkoutSchema = z.object({
   items: z

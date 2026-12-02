@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TrendingUp } from "lucide-react";
-import { Badge } from "@/components/ui/Badge/Badge";
+import { PriceTag } from "@/components/feature/store/PriceTag";
 import { getProducts } from "@/data/products";
 import { ROUTES } from "@/lib/constants";
-import { formatPrice, percentOff } from "@/lib/format";
 import styles from "./TrendingStrip.module.scss";
 
 export async function TrendingStrip() {
@@ -29,10 +28,7 @@ export async function TrendingStrip() {
                 className={styles.image}
               />
               <span className={styles.name}>{p.name}</span>
-              <span className={styles.price}>
-                {formatPrice(p.studentPriceCents)}
-                <Badge tone="accent">-{percentOff(p.priceCents, p.studentPriceCents)}%</Badge>
-              </span>
+              <PriceTag price={p.priceCents} studentPrice={p.studentPriceCents} />
             </Link>
           </li>
         ))}
