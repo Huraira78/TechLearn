@@ -86,3 +86,12 @@ a {
     animation-iteration-count: 1 !important;
   }
 }
+
+.section-title {
+  margin-bottom: var(--space-5);
+}
+
+.page-title {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-2xl);
+}

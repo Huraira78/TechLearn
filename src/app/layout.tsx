@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Space_Grotesk } from "next/font/google";
+import { CartProvider } from "@/components/feature/cart/CartContext";
 import { Footer } from "@/components/feature/layout/Footer";
 import { Header } from "@/components/feature/layout/Header";
 import { THEME_INIT_SCRIPT } from "@/components/ui/ThemeToggle/themeScript";
@@ -33,9 +34,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        <CartProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </CartProvider>
       </body>
     </html>
   );

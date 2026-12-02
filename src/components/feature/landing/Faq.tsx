@@ -5,7 +5,7 @@ export function Faq() {
   return (
     <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="container">
-        <h2 id="faq-title" style={{ marginBottom: "var(--space-5)" }}>
+        <h2 id="faq-title" className="section-title">
           FAQ
         </h2>
         <Accordion items={FAQS} />
