@@ -1,0 +1,73 @@
+@use "mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(12px);
+}
+
+.inner {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  height: var(--header-h);
+}
+
+.logo {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mark {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-accent-ink);
+  place-items: center;
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+  transform: rotate(-6deg);
+}
+
+.nav {
+  display: none;
+  margin-inline: auto;
+
+  ul {
+    display: flex;
+    gap: var(--space-5);
+  }
+
+  a {
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text);
+    }
+  }
+
+  @include bp("md") {
+    display: block;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  margin-left: auto;
+
+  @include bp("md") {
+    margin-left: 0;
+  }
+}

@@ -1,0 +1,54 @@
+.status {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 36rem;
+  padding-block: var(--space-9);
+
+  p {
+    color: var(--color-text-muted);
+  }
+}
+
+.code {
+  font-family: var(--font-display);
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+.skeleton {
+  display: grid;
+  gap: var(--space-4);
+  padding-block: var(--space-7);
+}
+
+.bar {
+  height: 1.25rem;
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+
+  &:first-child {
+    width: 60%;
+    height: 2.5rem;
+  }
+
+  &:nth-child(2) {
+    width: 80%;
+  }
+
+  &:nth-child(3) {
+    width: 45%;
+  }
+}
+
+@keyframes pulse {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

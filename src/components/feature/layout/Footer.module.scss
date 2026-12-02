@@ -1,0 +1,47 @@
+@use "mixins" as *;
+
+.footer {
+  padding-block: var(--space-7);
+  margin-top: var(--space-8);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-5);
+
+  @include bp("md") {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.muted,
+.note {
+  color: var(--color-text-muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+
+  a {
+    font-weight: 600;
+  }
+}
+
+.note {
+  font-size: var(--fs-sm);
+
+  @include bp("md") {
+    grid-column: 1 / -1;
+  }
+}
