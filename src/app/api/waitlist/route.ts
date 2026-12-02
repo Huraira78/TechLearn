@@ -24,13 +24,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const isNew = addToWaitlist(parsed.data.email);
+  // Same response whether or not the email was already listed, so the endpoint can't be used to probe sign-ups.
+  addToWaitlist(parsed.data.email);
   return NextResponse.json(
-    {
-      message: isNew
-        ? "You're on the list! We'll ping you before the drop."
-        : "You're already on the list.",
-    },
-    { status: isNew ? 201 : 200 },
+    { message: "You're on the list! We'll ping you before the drop." },
+    { status: 202 },
   );
 }
