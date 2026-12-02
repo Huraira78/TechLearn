@@ -3,6 +3,8 @@
 import { createContext, useContext, useEffect, useMemo, useReducer, useState } from "react";
 import { cartReducer, type CartAction, type CartState } from "@/lib/cart";
 import { STORAGE_KEYS } from "@/lib/constants";
+import { logWarn } from "@/lib/logger";
+import { readStorage, writeStorage } from "@/lib/storage";
 
 interface CartContextValue {
   lines: CartState;
@@ -28,10 +30,12 @@ function storeReducer(store: Store, action: CartAction): Store {
 }
 
 function readStoredCart(): unknown {
+  const raw = readStorage(STORAGE_KEYS.cart);
+  if (!raw) return [];
   try {
-    const raw = localStorage.getItem(STORAGE_KEYS.cart);
-    return raw ? JSON.parse(raw) : [];
-  } catch {
+    return JSON.parse(raw);
+  } catch (error) {
+    logWarn("cart:parse-stored", error);
     return [];
   }
 }
@@ -46,11 +50,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!store.hydrated) return;
-    try {
-      localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(store.lines));
-    } catch {
-      // Storage unavailable; the cart still works for this session.
-    }
+    writeStorage(STORAGE_KEYS.cart, JSON.stringify(store.lines));
   }, [store]);
 
   const value = useMemo(

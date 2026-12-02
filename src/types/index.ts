@@ -35,3 +35,6 @@ export interface CartLine {
   slug: string;
   qty: number;
 }
+
+/** Result of a service call: data on success, or a user-facing error with an HTTP status. */
+export type ServiceResult<T> = { ok: true; data: T } | { ok: false; error: string; status: number };

@@ -3,6 +3,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { STORAGE_KEYS, THEMES, type Theme } from "@/lib/constants";
+import { writeStorage } from "@/lib/storage";
 import styles from "./ThemeToggle.module.scss";
 
 const DARK_QUERY = "(prefers-color-scheme: dark)";
@@ -30,11 +31,7 @@ export function ThemeToggle() {
 
   function toggle() {
     document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem(STORAGE_KEYS.theme, next);
-    } catch {
-      // Storage unavailable (private mode); the theme still applies for this visit.
-    }
+    writeStorage(STORAGE_KEYS.theme, next);
   }
 
   return (

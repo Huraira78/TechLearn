@@ -38,6 +38,9 @@ export const MAX_QTY_PER_ITEM = 5;
 export const CURRENCY = "usd" as const;
 export const LOCALE = "en-US" as const;
 
+export const WAITLIST_JOINED_MESSAGE = "You're on the list! We'll ping you before the drop.";
+export const STRIPE_SESSION_ID_PATTERN = /^cs_(test|live)_[A-Za-z0-9]+$/;
+
 export const EMAIL_ERROR = "Enter a valid email address";
 
 export const WAITLIST_RATE_LIMIT = { max: 5, windowMs: 60_000 } as const;

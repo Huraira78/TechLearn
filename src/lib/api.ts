@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { z } from "zod";
+import type { ServiceResult } from "@/types";
 import { clientIp, createRateLimiter } from "./rateLimit";
 
 /** Rate-limit a request by client IP; returns a 429 response when over the limit, otherwise null. */
@@ -30,4 +31,11 @@ export async function parseBody<S extends z.ZodType>(
           { status: 400 },
         ),
       };
+}
+
+/** Map a ServiceResult to a JSON response: data on success, `{ error }` with the service's status otherwise. */
+export function toResponse<T>(result: ServiceResult<T>, successStatus = 200): NextResponse {
+  return result.ok
+    ? NextResponse.json(result.data, { status: successStatus })
+    : NextResponse.json({ error: result.error }, { status: result.status });
 }

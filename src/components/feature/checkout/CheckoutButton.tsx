@@ -4,8 +4,7 @@ import { Lock } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { useCart } from "@/components/feature/cart/CartContext";
-import { ROUTES } from "@/lib/constants";
-import { postJson } from "@/lib/http";
+import { startCheckout } from "@/services/checkoutApi";
 import styles from "./CheckoutButton.module.scss";
 
 export function CheckoutButton() {
@@ -16,15 +15,14 @@ export function CheckoutButton() {
   async function checkout() {
     setPending(true);
     setError(null);
-    const result = await postJson<{ url: string }>(
-      ROUTES.api.checkout,
-      { items: lines },
-      "Checkout failed",
-    );
+    const result = await startCheckout(lines);
     // Reset before navigating so a bfcache restore (Back from Stripe) never shows a stuck button.
     setPending(false);
-    if (result.ok && result.data.url) window.location.assign(result.data.url);
-    else setError(result.ok ? "Checkout failed" : result.error);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    window.location.assign(result.data.url);
   }
 
   return (

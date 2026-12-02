@@ -1,11 +1,14 @@
-import { priceCart } from "@/lib/checkout";
+import { priceCart } from "@/server/services/checkoutService";
 import { findProduct } from "@/data/products";
 
 describe("priceCart", () => {
   it("prices from the catalogue, not the client", () => {
     const ramen = findProduct("ramen-box")!;
     const result = priceCart([{ slug: "ramen-box", qty: 2 }]);
-    expect(result).toMatchObject({ ok: true, totalCents: ramen.studentPriceCents * 2 });
+    expect(result).toMatchObject({
+      ok: true,
+      data: [{ qty: 2, unitCents: ramen.studentPriceCents }],
+    });
   });
 
   it("merges duplicate lines and enforces the per-item limit on the merged total", () => {
@@ -18,6 +21,6 @@ describe("priceCart", () => {
   });
 
   it("rejects unknown products", () => {
-    expect(priceCart([{ slug: "nope", qty: 1 }])).toEqual({ ok: false, error: expect.any(String) });
+    expect(priceCart([{ slug: "nope", qty: 1 }])).toMatchObject({ ok: false, status: 409 });
   });
 });

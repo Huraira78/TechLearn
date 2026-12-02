@@ -1,5 +1,7 @@
 import "server-only";
-import { getStripe } from "./stripe";
+import { STRIPE_SESSION_ID_PATTERN } from "@/lib/constants";
+import { logError } from "@/lib/logger";
+import { getStripe } from "@/lib/stripe";
 
 type OrderStatus = "paid" | "demo" | "unconfirmed";
 
@@ -13,11 +15,12 @@ export async function getOrderStatus(
 ): Promise<OrderStatus> {
   const stripe = getStripe();
   if (!stripe) return isDemo ? "demo" : "unconfirmed";
-  if (!sessionId || !/^cs_(test|live)_[A-Za-z0-9]+$/.test(sessionId)) return "unconfirmed";
+  if (!sessionId || !STRIPE_SESSION_ID_PATTERN.test(sessionId)) return "unconfirmed";
   try {
     const session = await stripe.checkout.sessions.retrieve(sessionId);
     return session.payment_status === "paid" ? "paid" : "unconfirmed";
-  } catch {
+  } catch (error) {
+    logError("orders:retrieve-session", error);
     return "unconfirmed";
   }
 }

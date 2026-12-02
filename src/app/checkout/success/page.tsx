@@ -4,7 +4,7 @@ import { ClearCartOnMount } from "@/components/feature/checkout/ClearCartOnMount
 import { Badge } from "@/components/ui/Badge/Badge";
 import { Button } from "@/components/ui/Button/Button";
 import { DEMO_PARAM, ROUTES } from "@/lib/constants";
-import { getOrderStatus } from "@/lib/orders";
+import { getOrderStatus } from "@/server/services/orderService";
 import styles from "../../_styles/status.module.scss";
 
 export const metadata: Metadata = { title: "Order status", robots: { index: false } };

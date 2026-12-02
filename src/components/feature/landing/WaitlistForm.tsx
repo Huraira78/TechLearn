@@ -3,8 +3,8 @@
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { Input } from "@/components/ui/Input/Input";
-import { EMAIL_ERROR, ROUTES } from "@/lib/constants";
-import { postJson } from "@/lib/http";
+import { EMAIL_ERROR } from "@/lib/constants";
+import { joinWaitlist } from "@/services/waitlistApi";
 import styles from "./WaitlistForm.module.scss";
 
 type Status =
@@ -27,14 +27,10 @@ export function WaitlistForm() {
       return;
     }
     setStatus({ kind: "loading" });
-    const result = await postJson<{ message: string }>(
-      ROUTES.api.waitlist,
-      { email },
-      "Something went wrong",
-    );
+    const result = await joinWaitlist(email);
     setStatus(
       result.ok
-        ? { kind: "done", message: result.data.message ?? "You're on the list!" }
+        ? { kind: "done", message: result.data.message }
         : { kind: "error", message: result.error },
     );
   }
