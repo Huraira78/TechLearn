@@ -18,6 +18,17 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
+  applicationName: SITE.name,
+  keywords: ["student deals", "student discounts", "merch drops", "college", "university"],
+  openGraph: {
+    type: "website",
+    siteName: SITE.name,
+    title: `${SITE.name}: ${SITE.tagline}`,
+    description: SITE.description,
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
