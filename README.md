@@ -65,6 +65,21 @@ to a CMS or database without UI changes.
 - **`_functions.scss`**: `rem()`.
 - Motion uses transform and opacity only and is disabled under `prefers-reduced-motion`.
 
+## Claude Code agent workspace
+
+This repo teaches Claude Code its own rules. Everything lives in version control:
+
+| Path                            | Purpose                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------- |
+| `CLAUDE.md`                     | Project guide loaded every session; imports the coding rules and maps them onto this app    |
+| `.claude/rules/coding-rules.md` | Team coding rules (layering, DRY, typing, error handling, styling, dependencies)            |
+| `.claude/settings.json`         | Attribution off (no AI co-author lines) and a small command allow-list                      |
+| `.claude/agents/`               | `frontend-builder`, `backend-builder`, `test-engineer`, `code-reviewer`, `security-auditor` |
+| `.claude/skills/`               | `/rules-audit`, `/new-component`, `/release`                                                |
+
+Layering: route handlers (controllers) → `src/server/services` → `src/data` (repositories); components call
+typed client functions in `src/services`, never `fetch` directly.
+
 ## Local setup
 
 ```bash
