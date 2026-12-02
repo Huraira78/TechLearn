@@ -75,11 +75,11 @@ npm run dev                  # http://localhost:3000
 
 ### Environment variables
 
-| Name                                 | Required      | Purpose                                                                    |
-| ------------------------------------ | ------------- | -------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`               | in production | Canonical URL for metadata, sitemap, QR code and Stripe redirects          |
-| `STRIPE_SECRET_KEY`                  | no            | Stripe **test** key (`sk_test_…`). Without it, checkout uses the demo flow |
-| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | no            | Reserved for client-side Stripe features                                   |
+| Name                                 | Required | Purpose                                                                                                                   |
+| ------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`               | optional | Canonical URL for metadata, sitemap, QR code and Stripe redirects. Defaults to Vercel's production domain, then localhost |
+| `STRIPE_SECRET_KEY`                  | no       | Stripe **test** key (`sk_test_…`). Without it, checkout uses the demo flow                                                |
+| `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY` | no       | Reserved for client-side Stripe features                                                                                  |
 
 ## Scripts
 
