@@ -9,11 +9,11 @@ custom-property design tokens. No Tailwind, no CSS-in-JS, no UI kits. Deployed o
 
 ## Rules → this repo
 
-The rules above are written for Nx monorepos. In this single Next.js app they map like this:
+How the rules above map onto this Next.js app:
 
 | Rule concept               | Where it lives here                                                                                                       |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Shared libraries (Nx libs) | `src/components/ui/` (UI primitives), `src/lib/` (utilities, constants, env), `src/types/` (shared types)                 |
+| Shared libraries           | `src/components/ui/` (UI primitives), `src/lib/` (utilities, constants, env), `src/types/` (shared types)                 |
 | Feature code ("apps")      | `src/app/` routes and `src/components/feature/*`. Features may import `ui`, `lib`, `types`, `services`; never the reverse |
 | Controllers                | `src/app/api/**/route.ts`: rate-limit, `parseBody(schema)`, call one service, return a response. Nothing else             |
 | Services (server)          | `src/server/services/*`: business rules (pricing, stock checks, order status, Stripe orchestration)                       |
@@ -24,7 +24,7 @@ The rules above are written for Nx monorepos. In this single Next.js app they ma
 | Logging                    | `logError(context, error)` from `src/lib/logger.ts`; never an empty `catch`                                               |
 | Config                     | `src/lib/env.ts` is the only reader of `process.env` (zod-validated)                                                      |
 | Styling                    | One `*.module.scss` per component; tokens via `var(--token)`; mixins via `@use "mixins" as *`                             |
-| Lists (FlatList rule)      | Web: render server-side; paginate or virtualize if a list can exceed ~50 items                                            |
+| Long lists                 | Web: render server-side; paginate or virtualize if a list can exceed ~50 items                                            |
 
 ## Commands
 

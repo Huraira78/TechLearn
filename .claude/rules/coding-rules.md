@@ -76,7 +76,7 @@ No business logic in controllers. No database queries in controllers.
 - Use a component-based architecture.
 - Components should be small and reusable.
 - Separate business logic from UI components.
-- Shared UI components belong in shared NX libraries.
+- Shared UI components belong in the shared component library (`src/components/ui`).
 
 ### State management
 
@@ -103,7 +103,7 @@ No business logic in controllers. No database queries in controllers.
 
 - Use lazy loading for routes and large modules.
 - Implement skeleton loaders where applicable.
-- Optimize lists (FlatList, virtualized lists, pagination).
+- Optimize long lists (virtualization or pagination).
 - Avoid unnecessary re-renders.
 - Use code splitting when appropriate.
 
