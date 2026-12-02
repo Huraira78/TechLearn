@@ -1,0 +1,81 @@
+@use "mixins" as *;
+
+.hero {
+  position: relative;
+  padding-block: var(--space-7) var(--space-8);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 10%, var(--color-brand-soft), transparent 55%),
+    radial-gradient(
+      circle at 0% 100%,
+      color-mix(in srgb, var(--color-accent) 25%, transparent),
+      transparent 45%
+    );
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+
+  @include bp("lg") {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.title {
+  font-size: var(--fs-hero);
+}
+
+.highlight {
+  padding: 0 0.15em;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+.lede {
+  max-width: 34rem;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.visual {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 26rem);
+}
+
+.image {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  transform: rotate(3deg);
+  animation: float 6s ease-in-out infinite;
+}
+
+.sticker {
+  position: absolute;
+  bottom: var(--space-4);
+  left: calc(-1 * var(--space-3));
+  padding: var(--space-2) var(--space-4);
+  font-weight: 800;
+  color: var(--color-on-brand);
+  background: var(--color-brand);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-md);
+  transform: rotate(-6deg);
+}
+
+@keyframes float {
+  50% {
+    transform: rotate(3deg) translateY(-10px);
+  }
+}

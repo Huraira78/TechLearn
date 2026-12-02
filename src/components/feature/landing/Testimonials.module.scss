@@ -1,0 +1,45 @@
+@use "mixins" as *;
+
+.stat {
+  margin-block: var(--space-2) var(--space-5);
+  color: var(--color-text-muted);
+
+  strong {
+    color: var(--color-text);
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-4);
+
+  @include bp("md") {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp("lg") {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  @include card;
+
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-5);
+}
+
+.icon {
+  color: var(--color-brand);
+}
+
+.who {
+  display: grid;
+  font-size: var(--fs-sm);
+
+  span {
+    color: var(--color-text-muted);
+  }
+}

@@ -1,0 +1,40 @@
+@use "mixins" as *;
+
+.accordion {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.item {
+  @include card;
+
+  &[open] .icon {
+    transform: rotate(180deg);
+  }
+}
+
+.summary {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-5);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.answer {
+  padding: 0 var(--space-5) var(--space-5);
+  color: var(--color-text-muted);
+}

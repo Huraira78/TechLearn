@@ -1,0 +1,25 @@
+@use "mixins" as *;
+
+.form {
+  display: grid;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 30rem;
+
+  @include bp("sm") {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+}
+
+.input {
+  min-width: 0;
+}
+
+.success {
+  padding: var(--space-3) var(--space-5);
+  font-weight: 700;
+  color: var(--color-accent-ink);
+  background: var(--color-accent);
+  border-radius: var(--radius-pill);
+}

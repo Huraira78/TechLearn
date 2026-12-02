@@ -1,0 +1,43 @@
+@use "mixins" as *;
+
+.panel {
+  display: grid;
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-6);
+  color: var(--color-on-brand);
+  background: var(--color-brand);
+  border-radius: var(--radius-lg);
+
+  @include bp("md") {
+    grid-template-columns: 1fr auto;
+    padding: var(--space-7);
+  }
+
+  h2 {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+}
+
+.copy {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.url {
+  font-weight: 800;
+  word-break: break-all;
+}
+
+.qr {
+  justify-self: start;
+  padding: var(--space-2);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+
+  @include bp("md") {
+    justify-self: end;
+  }
+}
