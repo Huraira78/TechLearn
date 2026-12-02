@@ -3,6 +3,7 @@ import { CHECKOUT_RATE_LIMIT, CURRENCY, DEMO_PARAM, ROUTES } from "@/lib/constan
 import { priceCart } from "@/lib/checkout";
 import { clientIp, createRateLimiter } from "@/lib/rateLimit";
 import { checkoutSchema } from "@/lib/schemas";
+import { siteUrl } from "@/lib/env";
 import { getStripe } from "@/lib/stripe";
 
 const limit = createRateLimiter(CHECKOUT_RATE_LIMIT);
@@ -31,7 +32,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ url: `${ROUTES.checkoutSuccess}?${DEMO_PARAM}=1`, demo: true });
   }
 
-  const origin = new URL(request.url).origin;
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -43,8 +43,8 @@ export async function POST(request: Request) {
           product_data: { name: l.product.name, description: l.product.tagline },
         },
       })),
-      success_url: `${origin}${ROUTES.checkoutSuccess}?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}${ROUTES.store}`,
+      success_url: `${siteUrl}${ROUTES.checkoutSuccess}?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}${ROUTES.store}`,
     });
     if (!session.url) throw new Error("Stripe session has no URL");
     return NextResponse.json({ url: session.url, demo: false });

@@ -27,3 +27,8 @@
     transform: scale(0.3) rotate(-20deg);
   }
 }
+
+.warn {
+  color: var(--color-on-brand);
+  background: var(--color-hot);
+}

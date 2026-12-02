@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, useReducer, useRef, useState } from "react";
 import { cartReducer, type CartAction, type CartState } from "@/lib/cart";
+import { findProduct } from "@/data/products";
 import { STORAGE_KEYS } from "@/lib/constants";
 
 interface CartContextValue {
@@ -28,7 +29,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const hydrated = useRef(false);
 
   useEffect(() => {
-    dispatch({ type: "hydrate", lines: readStoredCart() });
+    dispatch({
+      type: "hydrate",
+      lines: readStoredCart(),
+      stockOf: (slug) => findProduct(slug)?.stock,
+    });
   }, []);
 
   useEffect(() => {

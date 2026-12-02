@@ -8,7 +8,7 @@ export type CartAction =
   | { type: "setQty"; slug: string; qty: number; max?: number }
   | { type: "remove"; slug: string }
   | { type: "clear" }
-  | { type: "hydrate"; lines: unknown };
+  | { type: "hydrate"; lines: unknown; stockOf?: (slug: string) => number | undefined };
 
 const clamp = (qty: number, max = MAX_QTY_PER_ITEM) =>
   Math.max(0, Math.min(Math.floor(qty), Math.min(max, MAX_QTY_PER_ITEM)));
@@ -41,12 +41,13 @@ export function cartReducer(state: CartState, action: CartAction): CartState {
     case "clear":
       return [];
     case "hydrate":
-      return Array.isArray(action.lines)
-        ? action.lines
-            .filter(isCartLine)
-            .map((l) => ({ slug: l.slug, qty: clamp(l.qty) }))
-            .filter((l) => l.qty > 0)
-        : [];
+      if (!Array.isArray(action.lines)) return [];
+      return action.lines.filter(isCartLine).flatMap((l) => {
+        const stock = action.stockOf ? action.stockOf(l.slug) : MAX_QTY_PER_ITEM;
+        if (stock === undefined) return [];
+        const qty = clamp(l.qty, stock);
+        return qty > 0 ? [{ slug: l.slug, qty }] : [];
+      });
   }
 }
 

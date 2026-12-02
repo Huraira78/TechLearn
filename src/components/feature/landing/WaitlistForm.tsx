@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/Button/Button";
 import { Input } from "@/components/ui/Input/Input";
 import { ROUTES } from "@/lib/constants";
+import { readJson } from "@/lib/http";
 import { waitlistSchema } from "@/lib/schemas";
 import styles from "./WaitlistForm.module.scss";
 
@@ -32,7 +33,7 @@ export function WaitlistForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+      const data = await readJson<{ message: string; error: string }>(res);
       setStatus(
         res.ok
           ? { kind: "done", message: data.message ?? "You're on the list!" }
