@@ -1,0 +1,34 @@
+@mixin dark-theme {
+  color-scheme: dark;
+
+  --color-brand: #9d7bff;
+  --color-brand-strong: #b69bff;
+  --color-brand-soft: #2a2148;
+  --color-accent: #c6f432;
+  --color-accent-ink: #1a2300;
+  --color-hot: #ff6b84;
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-bg: #0e0c16;
+  --color-surface: #17141f;
+  --color-surface-2: #211d2c;
+  --color-border: #332d44;
+  --color-text: #f3f0fa;
+  --color-text-muted: #b3abc8;
+  --color-on-brand: #0e0c16;
+  --color-overlay: rgb(0 0 0 / 65%);
+  --color-focus: #c6f432;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 6px 20px rgb(0 0 0 / 45%);
+  --shadow-lg: 0 18px 48px rgb(0 0 0 / 55%);
+}
+
+:root[data-theme="dark"] {
+  @include dark-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-theme;
+  }
+}

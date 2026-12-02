@@ -1,0 +1,76 @@
+// Design tokens: the only place raw colour values live.
+:root {
+  color-scheme: light;
+
+  // Brand
+  --color-brand: #5b2be0;
+  --color-brand-strong: #4319c4;
+  --color-brand-soft: #ece6ff;
+  --color-accent: #c6f432;
+  --color-accent-ink: #1a2300;
+  --color-hot: #e5304f;
+  --color-success: #13803c;
+  --color-warning: #a35a00;
+
+  // Surfaces and text
+  --color-bg: #f7f6fb;
+  --color-surface: #fff;
+  --color-surface-2: #efedf6;
+  --color-border: #dcd8e8;
+  --color-text: #15121f;
+  --color-text-muted: #55506a;
+  --color-on-brand: #fff;
+  --color-overlay: rgb(16 12 30 / 55%);
+  --color-focus: #5b2be0;
+
+  // Spacing scale (4px base)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  // Radii
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  // Shadows
+  --shadow-sm: 0 1px 2px rgb(20 10 50 / 8%);
+  --shadow-md: 0 6px 20px rgb(20 10 50 / 10%);
+  --shadow-lg: 0 18px 48px rgb(20 10 50 / 18%);
+
+  // Typography
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-body);
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+  --fs-hero: clamp(2.4rem, 1.4rem + 4.5vw, 4.5rem);
+  --lh-tight: 1.1;
+  --lh-body: 1.6;
+
+  // Layout
+  --container: 72rem;
+  --header-h: 4rem;
+
+  // Z-index
+  --z-header: 50;
+  --z-overlay: 90;
+  --z-drawer: 100;
+  --z-toast: 110;
+
+  // Motion
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-slow: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
